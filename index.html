@@ -686,7 +686,7 @@
       const b = STATE.bootstrap || {};
       document.getElementById('org-name').textContent = b.orgName || 'কালীবাড়ি সঙ্গীত একাডেমী';
       const embeddedLogo = localStorage.getItem('ksa_embedded_logo') || '';
-      const localIcon = './icons/icon-192.png';
+      const localIcon = './icon-192.png';
       const logoSrc = (b.logoUrl && b.logoUrl.trim()) || embeddedLogo || localIcon;
       const brand = document.querySelector('.brand');
       let el = document.getElementById('org-logo-wrap');
