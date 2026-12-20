@@ -1,0 +1,26 @@
+{
+  "name": "কালীবাড়ি সঙ্গীত একাডেমী",
+  "short_name": "কালীবাড়ি একাডেমী",
+  "description": "ধ্রুব পরিষদ বাংলাদেশ কর্তৃক স্বীকৃত প্রতিষ্ঠান ও পরীক্ষার কেন্দ্র — ডিজিটাল ব্যবস্থাপনা অ্যাপ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f3ee",
+  "theme_color": "#6b111b",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

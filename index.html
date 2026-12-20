@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>কালীবাড়ি সঙ্গীত একাডেমী | ডিজিটাল ব্যবস্থাপনা অ্যাপ</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#6b111b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6b111b;
+      --primary-dark: #480910;
+      --accent: #c59b27;
+      --green: #0f766e;
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #b91c1c;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+      font-size: 15.5px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0,0,0,.15);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img, .brand-fallback {
+      width: 50px; height: 50px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent); background: #fff; color: var(--primary);
+      display: grid; place-items: center; font-weight: 700; font-size: 20px;
+      font-family: "Noto Serif Bengali", "Hind Siliguri", serif;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 700;
+      font-family: "Noto Serif Bengali", "Hind Siliguri", serif;
+      letter-spacing: 0.01em;
+      color: #fff7dc;
+      text-shadow: 0 2px 6px rgba(0,0,0,.35);
+    }
+    .brand small { display: block; opacity: .94; font-size: 12.5px; }
+    .nav-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select, input, textarea { font: inherit; }
+    .btn {
+      border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer;
+      font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+      font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-gold { background: var(--accent); color: #1a1203; }
+    .btn-light { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.28); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 13px; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: #eef2ff; color: #1e3a8a; font-variant-numeric: tabular-nums;
+    }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .container { max-width: 1180px; margin: 18px auto; padding: 0 14px 48px; }
+    .grid-2 { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+    .card h2 {
+      margin-top: 0; color: var(--primary);
+      font-family: "Noto Serif Bengali", "Hind Siliguri", serif;
+      font-weight: 700; font-size: 24px; letter-spacing: 0.01em;
+    }
+    .card h3 {
+      margin-top: 0; color: var(--primary);
+      font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+      font-weight: 700; font-size: 19px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap input { padding-right: 74px; }
+    .pass-toggle {
+      position: absolute; right: 6px;
+      background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+      border-radius: 6px; padding: 3px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .pass-toggle:hover { background: #e2e8f0; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .row-2 { grid-template-columns: 1fr; } }
+    .admin-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .admin-tile {
+      border: 2px solid var(--border); border-radius: 10px; padding: 8px; text-align: center;
+      cursor: pointer; background: #fafafa;
+    }
+    .admin-tile.active { border-color: var(--primary); background: #fff5f6; }
+    .admin-tile img, .avatar-sm {
+      width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: #e5e7eb;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 8px; text-align: left; vertical-align: top; }
+    th {
+      background: #f8fafc; color: var(--primary);
+      font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-weight: 700;
+    }
+    td { font-variant-numeric: tabular-nums; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border); background: #fff;
+      cursor: pointer; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-weight: 600;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none;
+      align-items: center; justify-content: center; padding: 14px; z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 14px; max-width: 560px; width: 100%; max-height: 90vh; overflow: auto; padding: 20px; }
+    .modal h3 { font-family: "Noto Serif Bengali", "Hind Siliguri", serif; font-size: 22px; margin-top: 0; color: var(--primary); }
+    .toast {
+      position: fixed; right: 16px; bottom: 16px; background: #111827; color: #fff;
+      padding: 11px 16px; border-radius: 10px; z-index: 80; display: none; font-size: 14px;
+    }
+    .toast.show { display: block; }
+    #print-area { display: none; }
+    @media print {
+      body > *:not(#print-area) { display: none !important; }
+      #print-area {
+        display: block !important; padding: 24px; color: #000; background: #fff;
+        font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+      }
+      #print-area h2 { font-family: "Noto Serif Bengali", "Hind Siliguri", serif; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div id="org-logo-wrap" class="brand-fallback">কা</div>
+        <div>
+          <h1 id="org-name">কালীবাড়ি সঙ্গীত একাডেমী</h1>
+          <small>ধ্রুব পরিষদ বাংলাদেশ কর্তৃক স্বীকৃত ও পরীক্ষার কেন্দ্র | স্থাপিত ২০২২ খ্রি.</small>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span id="api-status" class="badge badge-warn">API সংযোগ যাচাই হচ্ছে...</span>
+        <button class="btn btn-gold btn-sm" onclick="showView('home')">হোম ও ভর্তি</button>
+        <button class="btn btn-light btn-sm" onclick="showView('student')">শিক্ষার্থী</button>
+        <button class="btn btn-light btn-sm" onclick="showView('admin')">অ্যাডমিন / সুপার</button>
+        <button class="btn btn-light btn-sm" onclick="openWelcome()">স্বাগত পর্দা</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME & ADMISSION -->
+    <section id="view-home">
+      <div class="card">
+        <h2>সুর, তাল ও লয়ের সাধনায় আপনার বিশ্বস্ত ঠিকানা</h2>
+        <p>
+          কালীবাড়ি সঙ্গীত একাডেমী <strong>ধ্রুব পরিষদ বাংলাদেশ</strong> কর্তৃক স্বীকৃত প্রতিষ্ঠান ও পরীক্ষার কেন্দ্র।
+          ২০২২ খ্রি. থেকে এখানে শাস্ত্রীয় সঙ্গীত, রবীন্দ্র সঙ্গীত, নজরুল সঙ্গীত, লোকসঙ্গীত ও তবলা বিষয়ে নবম বর্ষ তথা স্নাতকোত্তর মান পর্যন্ত প্রশিক্ষণ দেওয়া হয়।
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>নতুন শিক্ষার্থী ভর্তি আবেদন</h3>
+          <form id="admission-form" onsubmit="submitAdmission(event)">
+            <div id="dynamic-form-fields"></div>
+            <div class="row-2">
+              <div class="field">
+                <label>লগইন পাসওয়ার্ড *</label>
+                <div class="pass-wrap">
+                  <input type="password" id="adm-password" required minlength="4" placeholder="পাসওয়ার্ড সেট করুন" />
+                  <button type="button" class="pass-toggle" onclick="togglePass('adm-password', this)">দেখুন</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>পাসপোর্ট সাইজ ছবি (JPG/PNG)</label>
+                <input type="file" id="adm-photo" accept="image/*" onchange="handleFileRead(this, 'admPhotoData')" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">ভর্তি আবেদন জমা দিন</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>বেতন ও ভাতা প্রদান</h3>
+          <p class="badge badge-warn">জমাকারী অ্যাডমিনের অনুমোদনের পর রশিদ চূড়ান্ত হবে</p>
+          <form id="home-pay-form" onsubmit="submitPayment(event, 'home')">
+            <div class="field">
+              <label>শিক্ষার্থীর ইউনিক আইডি *</label>
+              <input type="text" id="home-pay-sid" required placeholder="যেমন: KSA-2026-001" />
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label>ফি বা ভাতার ধরন *</label>
+                <select id="home-pay-type" onchange="toggleCustomFee('home')">
+                  <option value="মাসিক বেতন">মাসিক বেতন</option>
+                  <option value="ভর্তি ফি">ভর্তি ফি</option>
+                  <option value="পরীক্ষা ফি">পরীক্ষা ফি</option>
+                  <option value="ভাতা">ভাতা</option>
+                  <option value="অন্যান্য">অন্যান্য</option>
+                </select>
+              </div>
+              <div class="field" id="home-custom-fee-wrap" style="display:none;">
+                <label>অন্যান্য ভাতা/ফির নাম *</label>
+                <input type="text" id="home-pay-custom" placeholder="নাম লিখুন" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label>মাসের নাম / বিবরণ *</label>
+                <input type="text" id="home-pay-period" required placeholder="যেমন: ডিসেম্বর ২০২৬" />
+              </div>
+              <div class="field">
+                <label>টাকার পরিমাণ (৳) *</label>
+                <input type="number" id="home-pay-amount" required min="1" placeholder="500" />
+              </div>
+            </div>
+            <div class="field">
+              <label>পরিশোধের মাধ্যম *</label>
+              <select id="home-pay-method">
+                <option value="সরাসরি">সরাসরি</option>
+                <option value="বিকাশ (মোবাইল ব্যাংকিং)">বিকাশ (মোবাইল ব্যাংকিং)</option>
+                <option value="নগদ (মোবাইল ব্যাংকিং)">নগদ (মোবাইল ব্যাংকিং)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>জমাকারীর পরিচয় (অ্যাডমিন নির্বাচন করুন) *</label>
+              <div id="home-collector-picker" class="admin-picker"></div>
+              <input type="hidden" id="home-collector-id" />
+            </div>
+            <button type="submit" class="btn btn-green">বেতন/ভাতা আবেদন পাঠান</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT PORTAL -->
+    <section id="view-student" style="display:none;">
+      <div id="student-login-card" class="card" style="max-width:460px;margin:20px auto;">
+        <h3>শিক্ষার্থী লগইন</h3>
+        <form onsubmit="loginPortal(event, 'student')">
+          <div class="field">
+            <label>ইমেইল বা ইউনিক আইডি</label>
+            <input type="text" id="stu-login-email" required placeholder="student@example.com" />
+          </div>
+          <div class="field">
+            <label>পাসওয়ার্ড</label>
+            <div class="pass-wrap">
+              <input type="password" id="stu-login-pass" required />
+              <button type="button" class="pass-toggle" onclick="togglePass('stu-login-pass', this)">দেখুন</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">লগইন করুন</button>
+        </form>
+      </div>
+
+      <div id="student-dash" style="display:none;">
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h3 id="stu-welcome" style="margin:0;">শিক্ষার্থী প্রোফাইল (শুধুমাত্র দেখার জন্য)</h3>
+            <small id="stu-meta" style="color:var(--muted);"></small>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="logoutPortal('student')">লগআউট</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>প্রোফাইল তথ্য</h3>
+            <div id="stu-profile-view"></div>
+          </div>
+          <div class="card">
+            <h3>প্রোফাইল থেকে বেতন/ভাতা প্রদান</h3>
+            <form onsubmit="submitPayment(event, 'student')">
+              <div class="row-2">
+                <div class="field">
+                  <label>ফি বা ভাতার ধরন</label>
+                  <select id="stu-pay-type" onchange="toggleCustomFee('stu')">
+                    <option value="মাসিক বেতন">মাসিক বেতন</option>
+                    <option value="ভর্তি ফি">ভর্তি ফি</option>
+                    <option value="পরীক্ষা ফি">পরীক্ষা ফি</option>
+                    <option value="ভাতা">ভাতা</option>
+                    <option value="অন্যান্য">অন্যান্য</option>
+                  </select>
+                </div>
+                <div class="field" id="stu-custom-fee-wrap" style="display:none;">
+                  <label>অন্যান্য নাম</label>
+                  <input type="text" id="stu-pay-custom" />
+                </div>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label>মাস / বিবরণ</label>
+                  <input type="text" id="stu-pay-period" required />
+                </div>
+                <div class="field">
+                  <label>টাকা (৳)</label>
+                  <input type="number" id="stu-pay-amount" required min="1" />
+                </div>
+              </div>
+              <div class="field">
+                <label>মাধ্যম</label>
+                <select id="stu-pay-method">
+                  <option value="সরাসরি">সরাসরি</option>
+                  <option value="বিকাশ (মোবাইল ব্যাংকিং)">বিকাশ (মোবাইল ব্যাংকিং)</option>
+                  <option value="নগদ (মোবাইল ব্যাংকিং)">নগদ (মোবাইল ব্যাংকিং)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>জমাকারীর পরিচয় (অ্যাডমিন নির্বাচন করুন) *</label>
+                <div id="stu-collector-picker" class="admin-picker"></div>
+                <input type="hidden" id="stu-collector-id" />
+              </div>
+              <button type="submit" class="btn btn-green">অনুমোদনের জন্য পাঠান</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>কর্তৃপক্ষকে জানান (নির্দিষ্ট অ্যাডমিনকে ব্যক্তিগত বার্তা ও ছবি/PDF)</h3>
+          <form onsubmit="submitComplaint(event)">
+            <div class="field">
+              <label>কোন অ্যাডমিনকে জানাতে চান? (ছবিতে ক্লিক করুন)</label>
+              <div id="cmp-admin-picker" class="admin-picker"></div>
+              <input type="hidden" id="cmp-target-admin" />
+            </div>
+            <div class="field">
+              <label>বার্তা</label>
+              <textarea id="cmp-message" rows="3" required placeholder="আপনার বিষয় বিস্তারিত লিখুন..."></textarea>
+            </div>
+            <div class="field">
+              <label>স্ক্রিনশট বা PDF সংযুক্তি</label>
+              <input type="file" id="cmp-file" accept="image/*,.pdf" onchange="handleFileRead(this, 'cmpFileData')" />
+            </div>
+            <button type="submit" class="btn btn-primary">বার্তা পাঠান</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>নোটিশ বোর্ড ও পেমেন্ট ইতিহাস</h3>
+          <div id="stu-notices"></div>
+          <hr />
+          <div id="stu-payments"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN & SUPER ADMIN PORTAL -->
+    <section id="view-admin" style="display:none;">
+      <div id="admin-login-card" class="card" style="max-width:460px;margin:20px auto;">
+        <h3>অ্যাডমিন / সুপার অ্যাডমিন লগইন</h3>
+        <form onsubmit="loginPortal(event, 'admin')">
+          <div class="field">
+            <label>ইমেইল</label>
+            <input type="email" id="adm-login-email" required placeholder="super@ksa.edu" />
+          </div>
+          <div class="field">
+            <label>পাসওয়ার্ড</label>
+            <div class="pass-wrap">
+              <input type="password" id="adm-login-pass" required />
+              <button type="button" class="pass-toggle" onclick="togglePass('adm-login-pass', this)">দেখুন</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">লগইন করুন</button>
+        </form>
+      </div>
+
+      <div id="admin-dash" style="display:none;">
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h3 id="adm-welcome" style="margin:0;"></h3>
+            <span id="adm-role-badge" class="badge"></span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btn-super-student-view" class="btn btn-gold btn-sm" style="display:none;" onclick="superSwitchToStudentView()">শিক্ষার্থী হিসেবে দেখুন</button>
+            <button class="btn btn-outline btn-sm" onclick="logoutPortal('admin')">লগআউট</button>
+          </div>
+        </div>
+
+        <div class="tabs" id="admin-tabs">
+          <button class="tab-btn active" onclick="switchAdminTab('students', this)">শিক্ষার্থী</button>
+          <button class="tab-btn" onclick="switchAdminTab('payments', this)">বেতন অনুমোদন</button>
+          <button class="tab-btn" onclick="switchAdminTab('notices', this)">নোটিশ</button>
+          <button class="tab-btn" onclick="switchAdminTab('complaints', this)">অভিযোগ ইনবক্স</button>
+          <button class="tab-btn super-only" style="display:none;" onclick="switchAdminTab('super', this)">সুপার অ্যাডমিন সেটিংস</button>
+        </div>
+
+        <div id="adm-tab-students" class="card">
+          <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <input type="text" id="adm-search" placeholder="ইউনিক আইডি, নাম বা ইমেইল দিয়ে খুঁজুন..." oninput="renderAdminStudents()" style="flex:1;min-width:220px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+            <button class="btn btn-primary btn-sm" onclick="refreshDashboard()">রিফ্রেশ</button>
+          </div>
+          <div style="overflow:auto;"><table><thead><tr><th>আইডি</th><th>নাম</th><th>বিষয়/বর্ষ</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody id="adm-students-tbody"></tbody></table></div>
+        </div>
+
+        <div id="adm-tab-payments" class="card" style="display:none;">
+          <h3>অপেক্ষমাণ বেতন/ভাতা অনুমোদন</h3>
+          <div style="overflow:auto;"><table><thead><tr><th>রশিদ</th><th>আইডি</th><th>ধরন</th><th>টাকা</th><th>মাধ্যম</th><th>অ্যাকশন</th></tr></thead><tbody id="adm-payments-tbody"></tbody></table></div>
+        </div>
+
+        <div id="adm-tab-notices" class="card" style="display:none;">
+          <h3>নতুন নোটিশ পাঠান</h3>
+          <form onsubmit="createNotice(event)">
+            <div class="row-2">
+              <div class="field"><label>শিরোনাম</label><input type="text" id="ntc-title" required /></div>
+              <div class="field">
+                <label>প্রাপক</label>
+                <select id="ntc-target-type">
+                  <option value="ALL">সকল শিক্ষার্থী</option>
+                  <option value="STUDENT">নির্দিষ্ট ইউনিক আইডি</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label>নির্দিষ্ট আইডি (প্রযোজ্য ক্ষেত্রে)</label><input type="text" id="ntc-target-id" placeholder="KSA-2026-001" /></div>
+            <div class="field"><label>বার্তা</label><textarea id="ntc-msg" rows="3" required></textarea></div>
+            <button type="submit" class="btn btn-primary">নোটিশ প্রকাশ করুন</button>
+          </form>
+        </div>
+
+        <div id="adm-tab-complaints" class="card" style="display:none;">
+          <h3>ব্যক্তিগত বার্তা ও অভিযোগ ইনবক্স</h3>
+          <div id="adm-complaints-list"></div>
+        </div>
+
+        <div id="adm-tab-super" class="card super-only" style="display:none;">
+          <h3>নতুন অ্যাডমিন যুক্ত করুন</h3>
+          <form onsubmit="addAdmin(event)">
+            <div class="row-2">
+              <div class="field"><label>নাম</label><input type="text" id="new-adm-name" required /></div>
+              <div class="field"><label>ইমেইল</label><input type="email" id="new-adm-email" required /></div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label>পাসওয়ার্ড</label>
+                <div class="pass-wrap">
+                  <input type="password" id="new-adm-pass" required />
+                  <button type="button" class="pass-toggle" onclick="togglePass('new-adm-pass', this)">দেখুন</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>রোল</label>
+                <select id="new-adm-role">
+                  <option value="Admin">Admin</option>
+                  <option value="SuperAdmin">SuperAdmin</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label>ছবি</label><input type="file" accept="image/*" onchange="handleFileRead(this, 'newAdmAvatar')" /></div>
+            <button type="submit" class="btn btn-green">অ্যাডমিন যুক্ত করুন</button>
+          </form>
+
+          <hr />
+          <h3>অ্যাডমিন তালিকা (স্থগিত / সক্রিয় / অপসারণ)</h3>
+          <div style="overflow:auto;"><table><thead><tr><th>আইডি</th><th>নাম</th><th>রোল</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody id="super-admins-tbody"></tbody></table></div>
+
+          <hr />
+          <h3>প্রতিষ্ঠানের লোগো আপডেট</h3>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <input type="file" accept="image/*" onchange="handleFileRead(this, 'orgLogoData')" />
+            <button class="btn btn-primary btn-sm" onclick="saveOrgLogo()">লোগো সংরক্ষণ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WELCOME MODAL -->
+  <div id="welcome-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3>স্বাগতম — কালীবাড়ি সঙ্গীত একাডেমী</h3>
+      <p>শুরু করার আগে আপনার প্রোফাইলের ধরন নির্বাচন করুন:</p>
+      <div style="display:grid;gap:10px;">
+        <button class="btn btn-primary" onclick="closeWelcome('home')">নতুন ভর্তি ও বেতন/ভাতা প্রদান</button>
+        <button class="btn btn-green" onclick="closeWelcome('student')">শিক্ষার্থী প্যানেল (লগইন)</button>
+        <button class="btn btn-gold" onclick="closeWelcome('admin')">অ্যাডমিন / সুপার অ্যাডমিন প্যানেল</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT / RESET MODAL -->
+  <div id="edit-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3>শিক্ষার্থী প্রোফাইল সংশোধন ও পাসওয়ার্ড রিসেট</h3>
+      <form onsubmit="saveStudentEdit(event)">
+        <input type="hidden" id="edit-sid" />
+        <div class="field"><label>নাম</label><input type="text" id="edit-name" required /></div>
+        <div class="row-2">
+          <div class="field"><label>বিষয়</label><input type="text" id="edit-subject" required /></div>
+          <div class="field"><label>বর্ষ</label><input type="text" id="edit-year" required /></div>
+        </div>
+        <div class="field"><label>হোয়াটসঅ্যাপ</label><input type="text" id="edit-whatsapp" required /></div>
+        <button type="submit" class="btn btn-primary">তথ্য সংরক্ষণ</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('edit-modal')">বন্ধ</button>
+      </form>
+      <hr />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <div class="pass-wrap" style="flex:1;min-width:200px;">
+          <input type="password" id="reset-pass-input" placeholder="নতুন পাসওয়ার্ড লিখুন" />
+          <button type="button" class="pass-toggle" onclick="togglePass('reset-pass-input', this)">দেখুন</button>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="resetStudentPassword()">পাসওয়ার্ড রিসেট</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="print-area"></div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const KSA_API_URL = 'https://script.google.com/macros/s/AKfycbz9diRfvPfbv-WPacRKo8Vy9IUn1ilJiqkquXL-Tf9fhWMITE0gpF2Va4N6HOL5aEXx/exec';
+
+    const STATE = {
+      bootstrap: null,
+      files: {},
+      session: {
+        admin: JSON.parse(sessionStorage.getItem('ksa_admin_session') || 'null'),
+        student: JSON.parse(sessionStorage.getItem('ksa_student_session') || 'null')
+      },
+      dash: null,
+      activePortal: 'admin',
+      previewStudentId: ''
+    };
+
+    const FALLBACK_FIELDS = [
+      { field_key: 'full_name', label: 'শিক্ষার্থীর পূর্ণ নাম', field_type: 'text', required: true },
+      { field_key: 'guardian_name', label: 'অভিভাবকের নাম', field_type: 'text', required: true },
+      { field_key: 'email', label: 'ইমেইল (লগইনের জন্য)', field_type: 'email', required: true },
+      { field_key: 'whatsapp', label: 'হোয়াটসঅ্যাপ নম্বর', field_type: 'tel', required: true },
+      { field_key: 'subject', label: 'বিষয়', field_type: 'select', required: true, options_csv: 'শাস্ত্রীয় সঙ্গীত,রবীন্দ্র সঙ্গীত,নজরুল সঙ্গীত,লোকসঙ্গীত,তবলা' },
+      { field_key: 'year', label: 'ভর্তির বর্ষ', field_type: 'select', required: true, options_csv: 'প্রথম বর্ষ,দ্বিতীয় বর্ষ,তৃতীয় বর্ষ,চতুর্থ বর্ষ,পঞ্চম বর্ষ,ষষ্ঠ বর্ষ,সপ্তম বর্ষ,অষ্টম বর্ষ,নবম বর্ষ (স্নাতকোত্তর মান)' },
+      { field_key: 'blood_group', label: 'রক্তের গ্রুপ', field_type: 'text', required: false }
+    ];
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function togglePass(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? 'লুকান' : 'দেখুন';
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function openWelcome() { document.getElementById('welcome-modal').classList.add('open'); }
+    function closeWelcome(view) {
+      document.getElementById('welcome-modal').classList.remove('open');
+      showView(view);
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function showView(name) {
+      ['home', 'student', 'admin'].forEach(v => {
+        document.getElementById('view-' + v).style.display = v === name ? 'block' : 'none';
+      });
+      if (name === 'student') syncStudentUI();
+      if (name === 'admin') syncAdminUI();
+    }
+
+    function handleFileRead(input, key) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        STATE.files[key] = {
+          name: file.name,
+          mimeType: file.type || 'application/octet-stream',
+          base64: reader.result
+        };
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function currentToken() {
+      if (STATE.activePortal === 'student' && STATE.session.student) return STATE.session.student.token;
+      if (STATE.session.admin) return STATE.session.admin.token;
+      if (STATE.session.student) return STATE.session.student.token;
+      return '';
+    }
+
+    async function apiGet(action, params = {}) {
+      const url = new URL(KSA_API_URL);
+      url.searchParams.set('action', action);
+      const tok = currentToken();
+      if (tok) url.searchParams.set('token', tok);
+      Object.entries(params).forEach(([k, v]) => {
+        if (v !== undefined && v !== null) url.searchParams.set(k, v);
+      });
+      const res = await fetch(url.toString());
+      return res.json();
+    }
+
+    async function apiPost(action, payload = {}) {
+      const res = await fetch(KSA_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, token: currentToken(), ...payload })
+      });
+      return res.json();
+    }
+
+    async function initApp() {
+      openWelcome();
+      try {
+        const boot = await apiGet('bootstrap');
+        if (boot && boot.ok) {
+          STATE.bootstrap = boot;
+          localStorage.setItem('ksa_boot_cache', JSON.stringify(boot));
+          setApiBadge(true, 'লাইভ Google Sheet যুক্ত');
+        } else {
+          throw new Error('Bootstrap failed');
+        }
+      } catch (e) {
+        const cached = JSON.parse(localStorage.getItem('ksa_boot_cache') || 'null');
+        STATE.bootstrap = cached || { orgName: 'কালীবাড়ি সঙ্গীত একাডেমী', logoUrl: '', formFields: FALLBACK_FIELDS, adminsPublic: [] };
+        setApiBadge(false, 'অফলাইন/ক্যাশ মোড');
+      }
+      renderOrgHeader();
+      renderDynamicForm();
+      renderAdminPickers();
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+
+    function setApiBadge(ok, text) {
+      const el = document.getElementById('api-status');
+      el.textContent = text;
+      el.className = 'badge ' + (ok ? 'badge-ok' : 'badge-warn');
+    }
+
+    function renderOrgHeader() {
+      const b = STATE.bootstrap || {};
+      document.getElementById('org-name').textContent = b.orgName || 'কালীবাড়ি সঙ্গীত একাডেমী';
+      const embeddedLogo = localStorage.getItem('ksa_embedded_logo') || '';
+      const localIcon = './icons/icon-192.png';
+      const logoSrc = (b.logoUrl && b.logoUrl.trim()) || embeddedLogo || localIcon;
+      const brand = document.querySelector('.brand');
+      let el = document.getElementById('org-logo-wrap');
+      if (!el || el.tagName !== 'IMG') {
+        const img = document.createElement('img');
+        img.id = 'org-logo-wrap';
+        img.alt = 'কালীবাড়ি সঙ্গীত একাডেমী লোগো';
+        if (el) el.replaceWith(img);
+        else brand.prepend(img);
+        el = img;
+      }
+      el.onerror = () => {
+        if (embeddedLogo && el.src !== embeddedLogo) {
+          el.src = embeddedLogo;
+        } else if (!el.src.includes('icon-192.png')) {
+          el.src = localIcon;
+        }
+      };
+      el.src = logoSrc;
+    }
+
+    function renderDynamicForm() {
+      const fields = (STATE.bootstrap && STATE.bootstrap.formFields && STATE.bootstrap.formFields.length)
+        ? STATE.bootstrap.formFields
+        : FALLBACK_FIELDS;
+      const box = document.getElementById('dynamic-form-fields');
+      box.innerHTML = fields.map(f => {
+        const req = f.required ? 'required' : '';
+        const star = f.required ? ' *' : '';
+        const key = escapeHtml(f.field_key);
+        const label = escapeHtml(f.label);
+        if (f.field_type === 'select') {
+          const opts = String(f.options_csv || '').split(',').filter(Boolean)
+            .map(o => `<option value="${escapeHtml(o.trim())}">${escapeHtml(o.trim())}</option>`).join('');
+          return `<div class="field"><label>${label}${star}</label><select name="${key}" ${req}>${opts}</select></div>`;
+        }
+        return `<div class="field"><label>${label}${star}</label><input type="${escapeHtml(f.field_type || 'text')}" name="${key}" ${req} /></div>`;
+      }).join('');
+    }
+
+    function renderAdminPickers() {
+      const admins = (STATE.bootstrap && STATE.bootstrap.adminsPublic) || [];
+      const html = admins.length
+        ? admins.map(a => `
+            <div class="admin-tile" data-id="${escapeHtml(a.admin_id)}" onclick="selectPicker(this)">
+              <img src="${escapeHtml(a.avatar_url || 'https://via.placeholder.com/64?text=A')}" alt="${escapeHtml(a.name)}" />
+              <div style="font-weight:700;font-size:13px;margin-top:4px;">${escapeHtml(a.name)}</div>
+              <small style="color:var(--muted);">${escapeHtml(a.role)}</small>
+            </div>
+          `).join('')
+        : '<small style="color:var(--muted);">অ্যাডমিন তালিকা লোড হচ্ছে...</small>';
+
+      ['home-collector-picker', 'stu-collector-picker', 'cmp-admin-picker'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
+      });
+    }
+
+    function selectPicker(tile) {
+      const parent = tile.parentElement;
+      parent.querySelectorAll('.admin-tile').forEach(t => t.classList.remove('active'));
+      tile.classList.add('active');
+      const id = tile.dataset.id;
+      if (parent.id === 'home-collector-picker') document.getElementById('home-collector-id').value = id;
+      if (parent.id === 'stu-collector-picker') document.getElementById('stu-collector-id').value = id;
+      if (parent.id === 'cmp-admin-picker') document.getElementById('cmp-target-admin').value = id;
+    }
+
+    function toggleCustomFee(prefix) {
+      const val = document.getElementById(prefix + '-pay-type').value;
+      document.getElementById(prefix + '-custom-fee-wrap').style.display = val === 'অন্যান্য' ? 'block' : 'none';
+    }
+
+    async function submitAdmission(e) {
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+      const photo = STATE.files.admPhotoData || {};
+      const payload = {
+        full_name: data.full_name || '',
+        guardian_name: data.guardian_name || '',
+        email: data.email || '',
+        password: document.getElementById('adm-password').value,
+        whatsapp: data.whatsapp || '',
+        subject: data.subject || '',
+        year: data.year || '',
+        blood_group: data.blood_group || '',
+        photoBase64: photo.base64 || '',
+        photoFileName: photo.name || '',
+        photoMimeType: photo.mimeType || '',
+        extra: data
+      };
+      const res = await apiPost('applyAdmission', payload);
+      if (res.ok) {
+        toast('ভর্তি আবেদন জমা হয়েছে! অনুমোদনের অপেক্ষায় আছে।');
+        form.reset();
+        STATE.files.admPhotoData = null;
+      } else {
+        toast('ত্রুটি: ' + (res.error || 'জমা দেওয়া যায়নি'));
+      }
+    }
+
+    async function submitPayment(e, scope) {
+      e.preventDefault();
+      const isHome = scope === 'home';
+      const collectorId = document.getElementById(isHome ? 'home-collector-id' : 'stu-collector-id').value;
+      if (!collectorId) return toast('দয়া করে জমাকারীর পরিচয় (অ্যাডমিন) নির্বাচন করুন।');
+
+      const studentId = isHome
+        ? document.getElementById('home-pay-sid').value.trim()
+        : (STATE.previewStudentId || (STATE.session.student && STATE.session.student.user.id) || '');
+
+      const payload = {
+        student_id: studentId,
+        fee_type: document.getElementById(isHome ? 'home-pay-type' : 'stu-pay-type').value,
+        custom_fee_label: document.getElementById(isHome ? 'home-pay-custom' : 'stu-pay-custom').value,
+        period_label: document.getElementById(isHome ? 'home-pay-period' : 'stu-pay-period').value,
+        amount: document.getElementById(isHome ? 'home-pay-amount' : 'stu-pay-amount').value,
+        method: document.getElementById(isHome ? 'home-pay-method' : 'stu-pay-method').value,
+        collector_admin_id: collectorId
+      };
+      const res = await apiPost('submitPaymentRequest', payload);
+      if (res.ok) {
+        toast(`আবেদন জমা হয়েছে (রশিদ: ${res.receipt_no})। অ্যাডমিন অনুমোদনের অপেক্ষায়।`);
+        e.target.reset();
+        if (!isHome) refreshDashboard();
+      } else {
+        toast('ত্রুটি: ' + (res.error || 'আবেদন ব্যর্থ'));
+      }
+    }
+
+    async function loginPortal(e, portal) {
+      e.preventDefault();
+      STATE.activePortal = portal;
+      STATE.previewStudentId = '';
+      const email = document.getElementById(portal === 'admin' ? 'adm-login-email' : 'stu-login-email').value;
+      const password = document.getElementById(portal === 'admin' ? 'adm-login-pass' : 'stu-login-pass').value;
+      const res = await apiPost('login', { portal, email, password });
+      if (!res.ok) return toast('লগইন ব্যর্থ: ' + (res.error || 'ভুল তথ্য'));
+      STATE.session[portal] = { token: res.token, user: res.user };
+      sessionStorage.setItem('ksa_' + portal + '_session', JSON.stringify(STATE.session[portal]));
+      toast('সফলভাবে লগইন হয়েছে');
+      if (portal === 'admin') syncAdminUI();
+      else syncStudentUI();
+    }
+
+    function logoutPortal(portal) {
+      STATE.session[portal] = null;
+      STATE.previewStudentId = '';
+      sessionStorage.removeItem('ksa_' + portal + '_session');
+      if (portal === 'admin') syncAdminUI();
+      else syncStudentUI();
+    }
+
+    function superSwitchToStudentView() {
+      const sid = prompt('কোন শিক্ষার্থীর ইউনিক আইডি দিয়ে দেখতে চান? (যেমন: KSA-2026-001)');
+      if (!sid) return;
+      STATE.previewStudentId = sid.trim();
+      STATE.activePortal = 'admin';
+      showView('student');
+      document.getElementById('student-login-card').style.display = 'none';
+      document.getElementById('student-dash').style.display = 'block';
+      document.getElementById('stu-welcome').textContent = 'সুপার অ্যাডমিন প্রিভিউ — ' + STATE.previewStudentId;
+      syncStudentUI();
+      toast('সুপার অ্যাডমিন শিক্ষার্থী প্রিভিউ মোডে আছেন');
+    }
+
+    async function syncStudentUI() {
+      const isSuperPreview = Boolean(STATE.previewStudentId && STATE.session.admin && STATE.session.admin.user.role === 'SuperAdmin');
+      const sess = STATE.session.student;
+      if (!sess && !isSuperPreview) {
+        document.getElementById('student-login-card').style.display = 'block';
+        document.getElementById('student-dash').style.display = 'none';
+        return;
+      }
+      STATE.activePortal = isSuperPreview ? 'admin' : 'student';
+      document.getElementById('student-login-card').style.display = 'none';
+      document.getElementById('student-dash').style.display = 'block';
+      document.getElementById('stu-welcome').textContent = isSuperPreview
+        ? `সুপার অ্যাডমিন প্রিভিউ — ${STATE.previewStudentId}`
+        : `${sess.user.name} (${sess.user.id})`;
+
+      const params = isSuperPreview ? { student_id: STATE.previewStudentId } : {};
+      const res = await apiGet('dashboardData', params);
+      if (!res.ok) return;
+      const d = res.data || {};
+      const st = d.student || {};
+      document.getElementById('stu-profile-view').innerHTML = `
+        <p><strong>আইডি:</strong> ${escapeHtml(st.student_id || STATE.previewStudentId || '-')}</p>
+        <p><strong>অভিভাবক:</strong> ${escapeHtml(st.guardian_name || '-')}</p>
+        <p><strong>বিষয় ও বর্ষ:</strong> ${escapeHtml(st.subject || '-')} — ${escapeHtml(st.year || '-')}</p>
+        <p><strong>হোয়াটসঅ্যাপ:</strong> ${escapeHtml(st.whatsapp || '-')}</p>
+      `;
+      document.getElementById('stu-notices').innerHTML = '<h4>নোটিশ</h4>' + ((d.notices || []).map(n => `<p><strong>${escapeHtml(n.title)}:</strong> ${escapeHtml(n.message)}</p>`).join('') || '<small>কোনো নোটিশ নেই</small>');
+      document.getElementById('stu-payments').innerHTML = '<h4>পেমেন্ট তালিকা</h4>' + ((d.payments || []).map(p => `<p>${escapeHtml(p.receipt_no)} — ৳${escapeHtml(p.amount)} (${escapeHtml(p.approval_status)})</p>`).join('') || '<small>কোনো পেমেন্ট নেই</small>');
+    }
+
+    async function syncAdminUI() {
+      const sess = STATE.session.admin;
+      if (!sess) {
+        document.getElementById('admin-login-card').style.display = 'block';
+        document.getElementById('admin-dash').style.display = 'none';
+        return;
+      }
+      STATE.activePortal = 'admin';
+      STATE.previewStudentId = '';
+      document.getElementById('admin-login-card').style.display = 'none';
+      document.getElementById('admin-dash').style.display = 'block';
+      document.getElementById('adm-welcome').textContent = sess.user.name;
+      document.getElementById('adm-role-badge').textContent = sess.user.role;
+      const isSuper = sess.user.role === 'SuperAdmin';
+      document.querySelectorAll('.super-only').forEach(el => el.style.display = isSuper ? '' : 'none');
+      document.getElementById('btn-super-student-view').style.display = isSuper ? 'inline-flex' : 'none';
+      await refreshDashboard();
+    }
+
+    async function refreshDashboard() {
+      const res = await apiGet('dashboardData');
+      if (!res.ok) return toast('ড্যাশবোর্ড লোড হয়নি');
+      STATE.dash = res.data;
+      renderAdminStudents();
+      renderAdminPayments();
+      renderAdminComplaints();
+      if (STATE.session.admin && STATE.session.admin.user.role === 'SuperAdmin') {
+        renderSuperAdmins();
+      }
+    }
+
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll('#admin-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['students', 'payments', 'notices', 'complaints', 'super'].forEach(t => {
+        const el = document.getElementById('adm-tab-' + t);
+        if (el) el.style.display = t === tab ? 'block' : 'none';
+      });
+    }
+
+    function renderAdminStudents() {
+      const q = (document.getElementById('adm-search').value || '').toLowerCase();
+      const rows = (STATE.dash && STATE.dash.students) || [];
+      const filtered = rows.map((s, idx) => ({ s, rowIndex: idx + 2 }))
+        .filter(({ s }) => !q || `${s.student_id} ${s.full_name} ${s.email}`.toLowerCase().includes(q));
+
+      document.getElementById('adm-students-tbody').innerHTML = filtered.map(({ s, rowIndex }) => `
+        <tr>
+          <td>${escapeHtml(s.student_id || 'Pending')}</td>
+          <td>${escapeHtml(s.full_name)}<br><small>${escapeHtml(s.email)}</small></td>
+          <td>${escapeHtml(s.subject)} (${escapeHtml(s.year)})</td>
+          <td><span class="badge ${s.status === 'Approved' ? 'badge-ok' : 'badge-warn'}">${escapeHtml(s.status)}</span></td>
+          <td style="display:flex;gap:5px;flex-wrap:wrap;">
+            ${s.status !== 'Approved' ? `<button class="btn btn-green btn-sm" onclick="approveStudent(${rowIndex})">Approve</button>` : ''}
+            ${s.student_id ? `<button class="btn btn-outline btn-sm" onclick="openEditModal('${escapeHtml(s.student_id)}')">সংশোধন</button>` : ''}
+            ${s.student_id ? `<button class="btn btn-primary btn-sm" onclick="printStudentProfile('${escapeHtml(s.student_id)}')">PDF প্রিন্ট</button>` : ''}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function approveStudent(rowIndex) {
+      const res = await apiPost('approveStudent', { rowIndex });
+      if (res.ok) { toast('অনুমোদিত! আইডি: ' + res.student_id); refreshDashboard(); }
+    }
+
+    function openEditModal(sid) {
+      const s = (STATE.dash.students || []).find(x => x.student_id === sid);
+      if (!s) return;
+      document.getElementById('edit-sid').value = s.student_id;
+      document.getElementById('edit-name').value = s.full_name;
+      document.getElementById('edit-subject').value = s.subject;
+      document.getElementById('edit-year').value = s.year;
+      document.getElementById('edit-whatsapp').value = s.whatsapp;
+      document.getElementById('edit-modal').classList.add('open');
+    }
+
+    async function saveStudentEdit(e) {
+      e.preventDefault();
+      const sid = document.getElementById('edit-sid').value;
+      const res = await apiPost('updateStudentProfile', {
+        student_id: sid,
+        updates: {
+          full_name: document.getElementById('edit-name').value,
+          subject: document.getElementById('edit-subject').value,
+          year: document.getElementById('edit-year').value,
+          whatsapp: document.getElementById('edit-whatsapp').value
+        }
+      });
+      if (res.ok) { toast('প্রোফাইল আপডেট হয়েছে'); closeModal('edit-modal'); refreshDashboard(); }
+    }
+
+    async function resetStudentPassword() {
+      const sid = document.getElementById('edit-sid').value;
+      const newPassword = document.getElementById('reset-pass-input').value;
+      if (!newPassword) return toast('নতুন পাসওয়ার্ড লিখুন');
+      const res = await apiPost('resetStudentPassword', { student_id: sid, newPassword });
+      if (res.ok) { toast('পাসওয়ার্ড রিসেট হয়েছে'); document.getElementById('reset-pass-input').value = ''; }
+    }
+
+    function printStudentProfile(sid) {
+      const role = STATE.session.admin && STATE.session.admin.user.role;
+      if (role !== 'Admin' && role !== 'SuperAdmin') return toast('শুধুমাত্র অ্যাডমিন প্রিন্ট করতে পারেন');
+      const s = (STATE.dash.students || []).find(x => x.student_id === sid);
+      if (!s) return;
+      document.getElementById('print-area').innerHTML = `
+        <h2>কালীবাড়ি সঙ্গীত একাডেমী — শিক্ষার্থী প্রোফাইল</h2>
+        <p><strong>ইউনিক আইডি:</strong> ${escapeHtml(s.student_id)}</p>
+        <p><strong>নাম:</strong> ${escapeHtml(s.full_name)}</p>
+        <p><strong>অভিভাবক:</strong> ${escapeHtml(s.guardian_name)}</p>
+        <p><strong>বিষয় ও বর্ষ:</strong> ${escapeHtml(s.subject)} — ${escapeHtml(s.year)}</p>
+        <p><strong>হোয়াটসঅ্যাপ:</strong> ${escapeHtml(s.whatsapp)}</p>
+      `;
+      window.print();
+    }
+
+    function renderAdminPayments() {
+      const list = (STATE.dash && STATE.dash.pendingPayments) || [];
+      document.getElementById('adm-payments-tbody').innerHTML = list.map(p => `
+        <tr>
+          <td>${escapeHtml(p.receipt_no)}</td>
+          <td>${escapeHtml(p.student_id)}</td>
+          <td>${escapeHtml(p.fee_type)} ${p.custom_fee_label ? '(' + escapeHtml(p.custom_fee_label) + ')' : ''}</td>
+          <td>৳${escapeHtml(p.amount)}</td>
+          <td>${escapeHtml(p.method)}</td>
+          <td><button class="btn btn-green btn-sm" onclick="approvePayment('${escapeHtml(p.receipt_no)}')">অনুমোদন</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="6">কোনো অপেক্ষমাণ বেতন নেই</td></tr>';
+    }
+
+    async function approvePayment(receipt_no) {
+      const res = await apiPost('approvePayment', { receipt_no });
+      if (res.ok) { toast('বেতন অনুমোদিত হয়েছে'); refreshDashboard(); }
+    }
+
+    async function createNotice(e) {
+      e.preventDefault();
+      const res = await apiPost('createNotice', {
+        title: document.getElementById('ntc-title').value,
+        target_type: document.getElementById('ntc-target-type').value,
+        target_student_id: document.getElementById('ntc-target-id').value,
+        message: document.getElementById('ntc-msg').value
+      });
+      if (res.ok) { toast('নোটিশ প্রকাশিত হয়েছে'); e.target.reset(); }
+    }
+
+    async function submitComplaint(e) {
+      e.preventDefault();
+      const targetAdmin = document.getElementById('cmp-target-admin').value;
+      if (!targetAdmin) return toast('অ্যাডমিনের ছবিতে ক্লিক করে নির্বাচন করুন');
+      const f = STATE.files.cmpFileData || {};
+      const res = await apiPost('submitComplaint', {
+        target_admin_id: targetAdmin,
+        message: document.getElementById('cmp-message').value,
+        attachmentBase64: f.base64 || '',
+        attachmentName: f.name || '',
+        attachmentMimeType: f.mimeType || ''
+      });
+      if (res.ok) { toast('বার্তা পাঠানো হয়েছে'); e.target.reset(); STATE.files.cmpFileData = null; }
+    }
+
+    function renderAdminComplaints() {
+      const list = (STATE.dash && STATE.dash.complaints) || [];
+      document.getElementById('adm-complaints-list').innerHTML = list.map(c => `
+        <div class="card" style="padding:12px;">
+          <strong>${escapeHtml(c.complaint_id)}</strong> — শিক্ষার্থী: <code>${escapeHtml(c.student_id)}</code> (লক্ষ্য: <code>${escapeHtml(c.target_admin_id)}</code>)
+          <p>${escapeHtml(c.message)}</p>
+          ${c.attachment_url ? `<a href="${escapeHtml(c.attachment_url)}" target="_blank" rel="noopener">সংযুক্তি দেখুন</a>` : ''}
+        </div>
+      `).join('') || '<p>কোনো বার্তা নেই</p>';
+    }
+
+    function renderSuperAdmins() {
+      const list = (STATE.dash && STATE.dash.admins) || [];
+      document.getElementById('super-admins-tbody').innerHTML = list.map(a => `
+        <tr>
+          <td>${escapeHtml(a.admin_id)}</td>
+          <td>${escapeHtml(a.name)}<br><small>${escapeHtml(a.email)}</small></td>
+          <td>${escapeHtml(a.role)}</td>
+          <td>${escapeHtml(a.status)}</td>
+          <td style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="manageAdmin('${escapeHtml(a.admin_id)}','suspend')">স্থগিত</button>
+            <button class="btn btn-green btn-sm" onclick="manageAdmin('${escapeHtml(a.admin_id)}','activate')">সক্রিয়</button>
+            <button class="btn btn-danger btn-sm" onclick="manageAdmin('${escapeHtml(a.admin_id)}','remove')">অপসারণ</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function addAdmin(e) {
+      e.preventDefault();
+      const av = STATE.files.newAdmAvatar || {};
+      const res = await apiPost('manageAdmin', {
+        mode: 'add',
+        name: document.getElementById('new-adm-name').value,
+        email: document.getElementById('new-adm-email').value,
+        password: document.getElementById('new-adm-pass').value,
+        role: document.getElementById('new-adm-role').value,
+        avatarBase64: av.base64 || '',
+        avatarFileName: av.name || '',
+        avatarMimeType: av.mimeType || ''
+      });
+      if (res.ok) { toast('অ্যাডমিন যুক্ত হয়েছে'); e.target.reset(); STATE.files.newAdmAvatar = null; refreshDashboard(); }
+    }
+
+    async function manageAdmin(admin_id, mode) {
+      const res = await apiPost('manageAdmin', { mode, admin_id });
+      if (res.ok) { toast('স্ট্যাটাস আপডেট হয়েছে'); refreshDashboard(); }
+    }
+
+    async function saveOrgLogo() {
+      const logo = STATE.files.orgLogoData;
+      if (!logo) return toast('আগে লোগো ফাইল নির্বাচন করুন');
+      const res = await apiPost('updateOrgLogo', {
+        base64: logo.base64,
+        fileName: logo.name,
+        mimeType: logo.mimeType
+      });
+      if (res.ok) {
+        STATE.bootstrap.logoUrl = res.logoUrl;
+        renderOrgHeader();
+        toast('লোগো আপডেট হয়েছে');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
